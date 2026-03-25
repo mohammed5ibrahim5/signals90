@@ -1,0 +1,1 @@
+- [x] Install dependencies for API server (`cd artifacts/api-server && npm install`)
