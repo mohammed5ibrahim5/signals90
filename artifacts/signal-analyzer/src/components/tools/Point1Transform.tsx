@@ -197,7 +197,11 @@ export function Point1Transform() {
                     </>
                   )}
 
-                  {mode === "manual" && <ManualDrawingCanvas />}
+                  {mode === "manual" && (
+                    <p className="text-slate-400 text-sm font-arabic text-center py-2">
+                      لوحة الرسم تظهر في المساحة الكبيرة على اليسار
+                    </p>
+                  )}
 
                   {/* Error */}
                   <AnimatePresence>
@@ -224,7 +228,25 @@ export function Point1Transform() {
       {/* ── RESULTS PANEL ── */}
       <div className="lg:col-span-8 space-y-4">
         <AnimatePresence>
-          {mutation.data ? (
+          {mode === "manual" ? (
+            <motion.div
+              key="manual-canvas"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 16 }}
+              transition={{ duration: 0.25 }}
+            >
+              <Card className="rounded-2xl border-slate-200 shadow-md overflow-hidden">
+                <div className="flex items-center gap-2 px-5 py-3.5 border-b border-slate-100 bg-slate-50">
+                  <div className="w-2 h-2 rounded-full bg-primary" />
+                  <h2 className="font-bold text-slate-800 text-sm font-arabic">لوحة الرسم اليدوي — Manual Drawing</h2>
+                </div>
+                <CardContent className="p-3 md:p-4">
+                  <ManualDrawingCanvas />
+                </CardContent>
+              </Card>
+            </motion.div>
+          ) : mutation.data ? (
             <motion.div
               key="results"
               initial={{ opacity: 0, y: 16 }}
