@@ -24,49 +24,78 @@ export function Layout({ children, activePoint, setActivePoint }: LayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="h-screen bg-background font-arabic overflow-hidden" dir="rtl">
-      {/* Header */}
-      <header className="bg-white border-b border-border shadow-sm sticky top-0 z-30">
-        <div className="w-full mx-auto px-3 md:px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <button className="lg:hidden p-2 rounded-md hover:bg-slate-100" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+    <div className="flex flex-col bg-background font-arabic" style={{ minHeight: '100dvh' }} dir="rtl">
+
+      {/* ── Header ── */}
+      <header className="bg-white border-b border-border shadow-sm sticky top-0 z-30 shrink-0">
+        <div className="w-full px-3 md:px-5 h-14 md:h-16 flex items-center justify-between gap-3">
+
+          {/* Left: logo + title */}
+          <div className="flex items-center gap-2 md:gap-3 min-w-0">
+            <button
+              className="lg:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors shrink-0"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="القائمة"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
-            <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary shadow-inner">
-              <Activity className="w-6 h-6" />
+            <div className="w-8 h-8 md:w-10 md:h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary shrink-0">
+              <Activity className="w-5 h-5 md:w-6 md:h-6" />
             </div>
-            <div>
-              <h1 className="text-xl font-bold text-slate-900 leading-none">مُحلل الإشارات الهندسي</h1>
-              <p className="text-sm text-slate-500 font-sans mt-1 font-semibold tracking-wide" dir="ltr">Signal Analyzer Pro</p>
+            <div className="min-w-0">
+              <h1 className="text-base md:text-xl font-bold text-slate-900 leading-none truncate">مُحلل الإشارات الهندسي</h1>
+              <p className="text-[11px] md:text-sm text-slate-500 font-sans mt-0.5 font-semibold tracking-wide" dir="ltr">Signal Analyzer Pro</p>
             </div>
           </div>
-          <p className="text-sm text-slate-600 hidden md:block font-medium">
+
+          {/* Right: subtitle (desktop only) */}
+          <p className="text-sm text-slate-500 hidden md:block font-medium shrink-0">
             مرحباً بكم يا بشمهندسين في أداة تحليل الإشارات والنظم
           </p>
         </div>
       </header>
 
-      <div className="flex h-[calc(100vh-4rem)]">
-        {/* Sidebar */}
-        <aside className={`fixed inset-y-0 right-0 z-20 w-56 bg-white border-l border-slate-200 pt-16 transition-transform duration-300 lg:static lg:translate-x-0 ${mobileMenuOpen ? 'translate-x-0 shadow-2xl' : 'translate-x-full'}`}>
-          <div className="h-full overflow-y-auto p-4 py-6">
-            <h2 className="text-xs font-black text-slate-400 uppercase tracking-wider mb-4 px-3 font-sans" dir="ltr">Lecture Points</h2>
-            <nav className="space-y-1.5">
+      {/* ── Body ── */}
+      <div className="flex flex-1 overflow-hidden">
+
+        {/* Sidebar — desktop static, mobile slide-over */}
+        <aside
+          className={`
+            fixed inset-y-0 right-0 z-20 w-60 bg-white border-l border-slate-200 pt-14 md:pt-16
+            transition-transform duration-300 ease-in-out
+            lg:static lg:translate-x-0 lg:pt-0 lg:shrink-0
+            ${mobileMenuOpen ? 'translate-x-0 shadow-2xl' : 'translate-x-full'}
+          `}
+        >
+          <div className="h-full overflow-y-auto p-3 py-5">
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 px-3 font-sans" dir="ltr">
+              Lecture Points
+            </p>
+            <nav className="space-y-1">
               {POINTS.map((point) => {
-                const Icon = point.icon;
                 const isActive = activePoint === point.id;
                 return (
                   <button
                     key={point.id}
                     onClick={() => { setActivePoint(point.id); setMobileMenuOpen(false); }}
-                    className={`w-full flex items-center gap-3 px-3 py-3 rounded-xl transition-all text-right group ${isActive ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}
+                    className={`
+                      w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all text-right group
+                      ${isActive
+                        ? 'bg-primary text-white shadow-md shadow-primary/25'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}
+                    `}
                   >
-                    <div className={`flex items-center justify-center w-8 h-8 rounded-lg ${isActive ? 'bg-white/20' : 'bg-slate-200/50 group-hover:bg-white'}`}>
-                      <span className="font-mono font-bold">{point.id}</span>
+                    <div className={`
+                      flex items-center justify-center w-7 h-7 rounded-lg shrink-0 font-mono font-bold text-sm
+                      ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500 group-hover:bg-white'}
+                    `}>
+                      {point.id}
                     </div>
-                    <div className="flex-1">
-                      <div className="font-bold leading-none" dir="ltr">{point.engTitle}</div>
-                      <div className={`text-[10px] mt-1 font-sans ${isActive ? 'text-primary-foreground/80' : 'text-slate-400'}`} dir="rtl">{point.title}</div>
+                    <div className="flex-1 min-w-0 text-right">
+                      <div className="font-bold text-sm leading-tight truncate" dir="ltr">{point.engTitle}</div>
+                      <div className={`text-[10px] mt-0.5 ${isActive ? 'text-white/70' : 'text-slate-400'}`}>
+                        {point.title}
+                      </div>
                     </div>
                   </button>
                 );
@@ -75,19 +104,42 @@ export function Layout({ children, activePoint, setActivePoint }: LayoutProps) {
           </div>
         </aside>
 
-        {/* Mobile Overlay */}
+        {/* Mobile overlay */}
         {mobileMenuOpen && (
-          <div className="fixed inset-0 bg-slate-900/50 z-10 lg:hidden backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)} />
+          <div
+            className="fixed inset-0 bg-black/40 z-10 lg:hidden backdrop-blur-sm"
+            onClick={() => setMobileMenuOpen(false)}
+          />
         )}
 
-        {/* Main Content */}
-        <main className="flex-1 overflow-y-auto p-3 md:p-5">
-          <div className="max-w-2xl lg:max-w-7xl mx-auto">
+        {/* Main content */}
+        <main className="flex-1 overflow-y-auto">
+          <div className="max-w-7xl mx-auto p-3 md:p-5">
             {children}
           </div>
         </main>
       </div>
+
+      {/* ── Mobile bottom nav ── */}
+      <nav className="lg:hidden shrink-0 bg-white border-t border-slate-200 flex overflow-x-auto">
+        {POINTS.map((point) => {
+          const isActive = activePoint === point.id;
+          return (
+            <button
+              key={point.id}
+              onClick={() => setActivePoint(point.id)}
+              className={`
+                flex flex-col items-center justify-center gap-0.5 px-3 py-2 min-w-[52px] shrink-0 transition-colors
+                ${isActive ? 'text-primary border-t-2 border-primary bg-primary/5' : 'text-slate-400 border-t-2 border-transparent'}
+              `}
+            >
+              <span className="font-mono font-bold text-sm leading-none">{point.id}</span>
+              <span className="text-[9px] font-sans leading-tight text-center">{point.engTitle.split(' ')[0]}</span>
+            </button>
+          );
+        })}
+      </nav>
+
     </div>
   );
 }
-
